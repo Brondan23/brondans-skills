@@ -1,5 +1,17 @@
 # mattpocock-skills
 
+## 1.5.1
+
+### Patch Changes
+
+- [`0d52406`](https://github.com/mattpocock/skills/commit/0d52406e064d870ad74ffba57819946458161953) Thanks [@Brondan23](https://github.com/Brondan23)! - Add `frontend-design` skill to the engineering bucket
+
+  - Add `frontend-design` to top-level `README.md` (Engineering Model-invoked list)
+  - Add `frontend-design` to `skills/engineering/README.md` (Model-invoked list)
+  - Create `docs/engineering/frontend-design.md` (promoted skill docs page)
+  - Add `agents/openai.yaml` for agent invocation metadata
+  - Include pre-existing `SKILL.md` and `LICENSE.txt` for the skill
+
 ## 1.5.0
 
 ### Minor Changes
