@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Clean Gone Branches"
+  short_description: "Clean up local branches whose remote tracking branch is gone"
