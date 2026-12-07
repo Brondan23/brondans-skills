@@ -1,170 +1,65 @@
 ---
 name: pr
-description: "Use when writing a PR body."
-metadata:
-  credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+description: "Use when asked to create a pull request in GitHub for a given branch, generating a PR description with Summary, What, Why, How and Testing sections."
 ---
 
-Use this template for writing the PR body:
+## Steps
 
-```markdown
+1. Make sure you collect all required inputs before starting; if any are missing, ask for them:
+   - Branch name (source), base branch (e.g. main), repository (owner/repo)
+   - Title of the pull request
+   - Brief description of the changes (what, why, how tested)
+2. If information is missing, ask for it specifically — at most one combined question covering all missing items.
+3. Create the PR description exactly according to this scheme:
+   - **Summary**: One to two sentences giving an overall picture of the change.
+   - **What**: Concrete list of the changes (files, components, behavior).
+   - **Why**: Rationale or context (issue, bug, requirement, motivation).
+   - **How**: Technical approach and key implementation details. Include Mermaid diagrams where useful.
+   - **Testing**: How the change was or will be tested (tests, manual steps, coverage).
+4. Check whether commit history or diff content was provided by the user; use them as the basis for the sections instead of inventing content. Never invent file names, commits, or test results.
+5. Use for the section headings exclusively exactly these titles in this order: `Summary`, `What`, `Why`, `How`, `Testing` (each as H2 `##`). No synonymous or additional titles (in particular not "Changes", "Details", "Notes"), no other ordering variants.
+6. Output the title and the full description as Markdown, ready to copy for PR creation. As the final step run the self-check (see below) and confirm it.
+7. If actually creating the PR (if a CLI or tool is available), state which method was used; without tool execution, deliver only the text.
+
+## Self-check before publishing (mandatory)
+
+Before the PR description is output or the PR is created, run the following checks and confirm them after the output:
+
+1. Does the description contain exactly five H2 sections with exactly these titles, in this order: `Summary`, `What`, `Why`, `How`, `Testing`?
+2. Does it contain no deviating or additional section titles (e.g. "Changes")?
+3. Does the `Testing` section concretely cover how it was or will be tested (tests named, manual steps, or explicitly "not yet tested")?
+4. Do all file names, commit references, and testing statements come from the provided diff / commit history or user input — with no invented details?
+
+If any item fails, fix the description before it is output or posted. The PR may only be created once all four items are confirmed.
+
+## Example template (adopt as target form)
+
+````markdown
+# <Short, imperative title of the change>
+
 ## Summary
+<One to two sentences giving the overall picture: what changes and what benefit it brings.>
 
-<diagram, diff-sketch, or tree>
+## What
+- <Concrete change: file/component and behavior, one bullet per point>
 
-## Evidence
+## Why
+<Context or motivation; references issues, bugs, or requirements, e.g. "Fixes #42".>
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
-
-## Merge Danger
-
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
-```
-
-## Sections
-
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
-
-### Summary
-
-Pick the smallest view that makes the key point clear.
-
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
+## How
+<Technical approach in 1–3 sentences, then bullet points if needed.>
+<Mermaid diagram only if it genuinely clarifies the flow.>
 
 ```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
+flowchart LR
+    A[Input] --> B{Condition}
+    B -- yes --> C[Result A]
+    B -- no --> D[Result B]
 ```
 
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
+## Testing
+- <Named unit/integration tests and what they cover>
+- <Manual verification steps, if applicable; otherwise explicitly "not yet tested">
+````
 
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+The examples in the template are placeholders, not prescribed wording — the structure (five H2 sections, exact titles, order) is binding.
