@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.5.0
+
+### Minor Changes
+
+- [`5757141`](https://github.com/mattpocock/skills/commit/5757141fb0d6f31b261a60ab570bcb808cfe56fd) Thanks [@Brondan23](https://github.com/Brondan23)! - Added `branch-discipline`, a hard gate that stops code changes from happening on `main`. It enforces feature-branch creation from the correct base, documents the branch naming convention (`type/issue-<number>-<description>`), and covers the full branch lifecycle (create, work, push, PR, merge, delete), stale-branch recovery, protected-branch rules, and a pre-change verification checklist.
+
+- [`5a598e6`](https://github.com/mattpocock/skills/commit/5a598e6cb2a42058953697b06d20b3fdf1122c30) Thanks [@Brondan23](https://github.com/Brondan23)! - Rewrote `pr` skill SKILL.md with new 5-section template (Summary/What/Why/How/Testing) and restored `name: pr`. Deleted `CREDITS.md` (attribution to Dex Horthy's `show-me` skill, no longer needed as hard dependency).
+
 ## 1.4.0
 
 ### Minor Changes
