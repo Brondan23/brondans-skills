@@ -35,3 +35,4 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[pr](./pr/SKILL.md)**: The shape a pull request body should take: a fixed five-section template (Summary, What, Why, How, Testing) grounded in the real diff and commit history.
 - **[wizard](./wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 - **[frontend-design](./frontend-design/SKILL.md)**: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+- **[git-clean-gone-branches](./git-clean-gone-branches/SKILL.md)**: Delete local branches whose remote tracking branch has been deleted, including any associated worktrees.
