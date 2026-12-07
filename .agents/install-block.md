@@ -4,7 +4,7 @@ One install story, one wording. `README.md`, `.changeset/*`, and every page unde
 
 ## Install routes
 
-Skills install with [skills.sh](https://skills.sh/mattpocock/skills), which copies editable files into your project. Gemini CLI can install each promoted bucket directly. Both routes write files you own, so you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Skills install with [skills.sh](https://skills.sh/Brondan23/brondans-skills), which copies editable files into your project. Gemini CLI can install each promoted bucket directly. Both routes write files you own, so you update them by hand. Pick one per agent, because installing both gives you every skill twice.
 
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
@@ -18,8 +18,8 @@ Gemini CLI `--path` takes one bucket. One install per promoted bucket gives exac
 <canonical-block name="gemini">
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/Brondan23/brondans-skills.git --path skills/engineering
+gemini skills install https://github.com/Brondan23/brondans-skills.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -33,7 +33,7 @@ Re-run both commands to update.
 <canonical-block name="other-agents">
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add Brondan23/brondans-skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
@@ -45,7 +45,7 @@ Use the single-skill form wherever one skill is named on its own. `docs/` pages 
 <canonical-block name="skills-sh-one-skill">
 
 ```bash
-npx skills@latest add mattpocock/skills --skill=<name>
+npx skills@latest add Brondan23/brondans-skills --skill=<name>
 ```
 
 ```bash
